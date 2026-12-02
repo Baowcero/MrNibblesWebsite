@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../site';
+---
+<Base title="About" description="The story behind Mr Nibbles, a bakery in Ogbomoso.">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">About us</p>
+      <h1 style="margin-top:10px;font-size:clamp(2.2rem,5vw,3.6rem)">Bread made fresh, close to home<span class="dot">.</span></h1>
+    </div>
+    <section style="padding-top:24px">
+      <div class="split">
+        <div class="prose">
+          <p>Mr Nibbles is a bakery in {site.location.split(',')[0]}. We bake our bread fresh and bring it to your door, so your family starts the day with something warm and good.</p>
+          <p>Ordering should be simple: open the app, pick your bread, pay, and we take care of the rest. No queues, no guessing whether the shop still has stock.</p>
+          <p>We are a local business, and we care about the people we feed. If something is ever not right with your order, tell us and we will sort it out.</p>
+        </div>
+        <Photo name="about" alt="The Mr Nibbles bakery" label="the bakery or the team" ratio="4 / 3" />
+      </div>
+    </section>
+  </div>
+</Base>

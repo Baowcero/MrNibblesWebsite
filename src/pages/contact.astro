@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whatsappLink } from '../site';
+const wa = whatsappLink();
+---
+<Base title="Contact" description="Get in touch with Mr Nibbles in Ogbomoso.">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Contact</p>
+      <h1 style="margin-top:10px;font-size:clamp(2.2rem,5vw,3.6rem)">We would love to hear from you<span class="dot">.</span></h1>
+      <p>Questions about an order, our delivery area or anything else? Reach us here.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <p class="muted">For orders, refunds and general questions.</p>
+        <p style="margin-top:10px"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      {wa && (
+        <div class="contact-card">
+          <h3>WhatsApp</h3>
+          <p class="muted">The quickest way to reach us.</p>
+          <p style="margin-top:10px"><a href={wa}>Chat with us</a></p>
+        </div>
+      )}
+      {site.phone && (
+        <div class="contact-card">
+          <h3>Phone</h3>
+          <p class="muted">Call us during the day.</p>
+          <p style="margin-top:10px"><a href={`tel:${site.phone}`}>{site.phone}</a></p>
+        </div>
+      )}
+      <div class="contact-card">
+        <h3>Find us</h3>
+        <p class="muted">We bake and deliver in</p>
+        <p style="margin-top:10px"><strong>{site.location}</strong></p>
+      </div>
+    </div>
+  </div>
+</Base>

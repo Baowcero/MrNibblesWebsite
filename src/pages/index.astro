@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site, whatsappLink } from '../site';
+const wa = whatsappLink();
+---
+<Base>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Bakery · {site.location.split(',')[0]}</p>
+        <h1 style="margin-top:14px">Fresh bread,<br />delivered<span class="dot">.</span></h1>
+        <p class="lead">Baked in Ogbomoso and brought to your door. Order in the Mr Nibbles app in a few taps.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#how-to-order">How to order</a>
+          <a class="btn btn-ghost" href="#bread">See the bread</a>
+        </div>
+      </div>
+      <Photo name="hero" alt="Freshly baked loaves" label="fresh loaves" ratio="5 / 4" eager />
+    </div>
+  </section>
+
+  <section id="bread" class="products">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Our bread</p>
+        <h2 style="margin-top:10px">Baked fresh. Two ways to enjoy it<span class="dot">.</span></h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <Photo name="sliced" alt="Sliced loaf" label="sliced loaf" ratio="1 / 1" />
+          <div class="body">
+            <div>
+              <h3>Sliced bread</h3>
+              <p class="muted">Ready for your toaster, sandwiches and breakfast table.</p>
+            </div>
+            <span class="price">{site.price}</span>
+          </div>
+        </article>
+        <article class="card">
+          <Photo name="unsliced" alt="Unsliced loaf" label="unsliced loaf" ratio="1 / 1" />
+          <div class="body">
+            <div>
+              <h3>Unsliced bread</h3>
+              <p class="muted">Cut it your way, as thick as you like.</p>
+            </div>
+            <span class="price">{site.price}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-order" class="steps-bg">
+    <div class="wrap">
+      <p class="eyebrow">How to order</p>
+      <h2 style="margin-top:10px;max-width:16ch">Bread in four easy steps<span class="dot">.</span></h2>
+      <div class="steps">
+        <div class="step"><h3>Get the app</h3><p>Download Mr Nibbles on your phone and create your account.</p></div>
+        <div class="step"><h3>Choose your bread</h3><p>Pick sliced or unsliced and how many loaves you want.</p></div>
+        <div class="step"><h3>Pay securely</h3><p>Pay in the app with your card or bank through Paystack.</p></div>
+        <div class="step"><h3>We deliver</h3><p>A rider brings your fresh bread straight to your door.</p></div>
+      </div>
+      <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+        {site.appLinks.android && <a class="btn btn-orange" href={site.appLinks.android}>Get it on Android</a>}
+        {site.appLinks.ios && <a class="btn btn-orange" href={site.appLinks.ios}>Get it on iPhone</a>}
+        {!site.appLinks.android && !site.appLinks.ios && <p style="color:#c9d5f2">The Mr Nibbles app is launching soon. Message us and we will tell you the moment it is live.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <Photo name="delivery" alt="Bread being delivered" label="delivery" ratio="4 / 3" />
+      <div>
+        <p class="eyebrow">Delivery</p>
+        <h2 style="margin-top:10px">To your door, across Ogbomoso<span class="dot">.</span></h2>
+        <p>Order in the app and track your delivery from the bakery to your gate. Not sure we reach your street? Send us a message and we will tell you.</p>
+        <a class="btn btn-primary" href="/contact">Ask about your area</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="box">
+        <h2>Hungry<span style="color:#fff">?</span></h2>
+        <p>Fresh bread is a few taps away.</p>
+        <a class="btn btn-primary" href="#how-to-order">Order now</a>
+        {wa && <a class="btn btn-ghost" href={wa} style="margin-left:10px">Chat on WhatsApp</a>}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { site, whatsappLink } from '../site';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ogbomoso', addressRegion: 'Oyo State', addressCountry: 'NG' },
+};
+const wa = whatsappLink();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101a33" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Mr Nibbles<span class="dot">.</span></a>
+        <nav class="nav" aria-label="Main">
+          <a class="link" href="/#bread">Our bread</a>
+          <a class="link" href="/#how-to-order">How to order</a>
+          <a class="link" href="/about">About</a>
+          <a class="link" href="/contact">Contact</a>
+          <a class="btn btn-primary" href="/#how-to-order">Order now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <a class="brand" href="/">Mr Nibbles<span class="dot">.</span></a>
+            <p style="margin-top:10px">{site.tagline}</p>
+            <p>{site.location}</p>
+          </div>
+          <ul>
+            <li><a href="/#bread">Our bread</a></li>
+            <li><a href="/#how-to-order">How to order</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+            {wa && <li><a href={wa}>WhatsApp us</a></li>}
+          </ul>
+        </div>
+        <small>© {new Date().getFullYear()} {site.name}. All rights reserved.</small>
+      </div>
+    </footer>
+  </body>
+</html>

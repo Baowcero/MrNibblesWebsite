@@ -1,0 +1,20 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { name: string; alt: string; label?: string; ratio?: string; eager?: boolean }
+const { name, alt, label, ratio = '4 / 3', eager = false } = Astro.props;
+
+// Looks for public/images/<name>.(jpg|jpeg|png|webp). Missing = tidy placeholder.
+const exts = ['jpg', 'jpeg', 'png', 'webp'];
+const found = exts.find((e) => fs.existsSync(path.join(process.cwd(), 'public', 'images', `${name}.${e}`)));
+---
+{found ? (
+  <div class="photo" style={`--ar:${ratio}`}>
+    <img src={`/images/${name}.${found}`} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  </div>
+) : (
+  <div class="photo placeholder" style={`--ar:${ratio}`} role="img" aria-label={alt}>
+    <span>Photo: {label ?? alt}<br /><small>public/images/{name}.jpg</small></span>
+  </div>
+)}
