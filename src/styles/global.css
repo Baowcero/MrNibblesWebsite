@@ -114,3 +114,13 @@ section { padding: 88px 0; }
 .site-footer a:hover { color: #fff; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer small { display: block; margin-top: 36px; opacity: .7; }
+
+/* legal pages */
+.legal { padding: 8px 0 24px; }
+.legal .prose { max-width: 70ch; }
+.legal h2 { font-size: 1.5rem; margin-top: 44px; }
+.legal p, .legal li { font-size: 1.05rem; }
+.legal ul { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.legal a { color: var(--blue); font-weight: 600; }
+.legal .updated { color: var(--muted); margin-top: 8px; }
+.note { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 18px 22px; margin-top: 28px; }

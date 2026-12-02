@@ -1,0 +1,39 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site';
+const subject = encodeURIComponent('Delete my Mr Nibbles account');
+const body = encodeURIComponent('Please delete my Mr Nibbles account.\n\nFull name:\nPhone number on the account:\nEmail on the account (if any):\n');
+const mailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
+---
+<Legal title="Delete your account" description="How to ask Mr Nibbles to delete your account and personal data." updated="2 December 2026">
+  <p>You can ask us to delete your Mr Nibbles account and the personal information linked to it at any time. This page explains how, and what happens next.</p>
+
+  <h2>How to request deletion</h2>
+  <ul>
+    <li>Email <a href={`mailto:${site.email}`}>{site.email}</a> with the subject <strong>Delete my Mr Nibbles account</strong>, or <a href={mailto}>use this ready-made email</a>.</li>
+    <li>Include your full name and the phone number on the account (and your email address if you added one), so we can find it.</li>
+    <li>Please send the email from the address on your account where you can. If we cannot match you, we may ask for a little more detail to confirm the account is yours.</li>
+  </ul>
+
+  <h2>What happens next</h2>
+  <ul>
+    <li>We confirm your request and verify that the account is yours.</li>
+    <li>We delete your account within 30 days of confirming it, and email you when it is done.</li>
+    <li>Once deleted, you will be signed out on all your devices and will not be able to sign in again. You can always create a new account later.</li>
+  </ul>
+
+  <h2>What we delete</h2>
+  <ul>
+    <li>Your name, phone number, email address and sign-in details.</li>
+    <li>Your saved delivery addresses and notification (device) tokens.</li>
+    <li>Your profile and any personal notes on the account.</li>
+  </ul>
+
+  <h2>What we may keep</h2>
+  <p>We are required to keep certain business records, such as orders and payment records, for accounting, tax and legal reasons, and to settle any open disputes or refunds. Where we keep these, we remove or anonymise the details that identify you as far as we can, and we keep them only for as long as the law requires.</p>
+
+  <h2>Want to delete only some data?</h2>
+  <p>If you would like us to remove or correct certain information without closing your account, email the same address and tell us what to change.</p>
+
+  <p>You can read more about how we handle your information in our <a href="/privacy">privacy policy</a>.</p>
+</Legal>

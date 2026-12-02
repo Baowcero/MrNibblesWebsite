@@ -1,0 +1,49 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site';
+---
+<Legal title="Terms of service" description="The terms for using the Mr Nibbles app and ordering bread from Mr Nibbles." updated="2 December 2026">
+  <p>These terms apply when you use the Mr Nibbles app, dashboard and website, and when you order from {site.name}, a bakery based in {site.location}. By creating an account or placing an order, you agree to them.</p>
+
+  <h2>Your account</h2>
+  <ul>
+    <li>Give us accurate information and keep your password private. You are responsible for activity on your account.</li>
+    <li>Some accounts, such as business customers, may need our approval before you can order.</li>
+    <li>We may suspend or close an account that is misused, used for fraud, or breaks these terms.</li>
+  </ul>
+
+  <h2>Orders and prices</h2>
+  <ul>
+    <li>Prices are shown in Nigerian naira (₦) in the app at the time you order. Our current price for sliced or unsliced bread is {site.price} per loaf, and prices may change.</li>
+    <li>An order is accepted when you receive confirmation in the app. We may decline or cancel an order, for example if bread is unavailable or we cannot reach your address, and we will tell you.</li>
+  </ul>
+
+  <h2>Payment</h2>
+  <p>Payments are handled securely by Paystack. You agree to Paystack's own terms when you pay. If a payment fails or is reversed, we may cancel the order.</p>
+
+  <h2>Delivery</h2>
+  <ul>
+    <li>We deliver to the areas available in the app. Delivery times are estimates, not guarantees.</li>
+    <li>Please give a correct address and be reachable by phone. If we cannot complete a delivery because of wrong details or no one is available, the order may be cancelled.</li>
+  </ul>
+
+  <h2>Problems and refunds</h2>
+  <p>If something is wrong with your order, such as missing, damaged or incorrect bread, report it through the app or email <a href={`mailto:${site.email}`}>{site.email}</a> as soon as possible. We will review it and, where appropriate, replace the item or refund you. Refunds go back to the original payment method where possible.</p>
+
+  <h2>Using the service properly</h2>
+  <p>Please do not misuse the app, attempt to break into it, interfere with other users, or use it for anything unlawful.</p>
+
+  <h2>Our responsibility</h2>
+  <p>We take care to provide a reliable service and safe, fresh bread. To the extent the law allows, we are not responsible for losses that arise from things outside our reasonable control, such as network or payment-provider outages. Nothing in these terms limits your rights under Nigerian consumer law.</p>
+
+  <h2>Privacy</h2>
+  <p>How we handle your personal information is explained in our <a href="/privacy">privacy policy</a>.</p>
+
+  <h2>Changes and governing law</h2>
+  <p>We may update these terms, and the date above will change when we do. Continued use of the service means you accept the updated terms. These terms are governed by the laws of the Federal Republic of Nigeria.</p>
+
+  <h2>Contact us</h2>
+  <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+  <div class="note"><strong>Note:</strong> these terms are a plain-language draft prepared for Mr Nibbles. The refund and delivery wording should be confirmed by the business owner, and the whole document reviewed by a legal adviser, before the app is released.</div>
+</Legal>
