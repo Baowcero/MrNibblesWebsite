@@ -5,10 +5,13 @@ const subject = encodeURIComponent('Delete my Mr Nibbles account');
 const body = encodeURIComponent('Please delete my Mr Nibbles account.\n\nFull name:\nPhone number on the account:\nEmail on the account (if any):\n');
 const mailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
 ---
-<Legal title="Delete your account" description="How to ask Mr Nibbles to delete your account and personal data." updated="2 December 2026">
+<Legal title="Delete your account" description="How to ask Mr Nibbles to delete your account and personal data." updated="3 December 2026">
   <p>You can ask us to delete your Mr Nibbles account and the personal information linked to it at any time. This page explains how, and what happens next.</p>
 
-  <h2>How to request deletion</h2>
+  <h2>Delete it yourself in the app</h2>
+  <p>The quickest way is in the Mr Nibbles app: open <strong>Profile</strong>, choose <strong>Delete my account</strong> under <em>Security</em>, and enter your password to confirm. Your account is deleted straight away and you are signed out on all your devices. If you have a paid order that is not finished yet, please wait until it is delivered or collected first. Any order still waiting for payment is cancelled.</p>
+
+  <h2>Or ask us by email</h2>
   <ul>
     <li>Email <a href={`mailto:${site.email}`}>{site.email}</a> with the subject <strong>Delete my Mr Nibbles account</strong>, or <a href={mailto}>use this ready-made email</a>.</li>
     <li>Include your full name and the phone number on the account (and your email address if you added one), so we can find it.</li>
