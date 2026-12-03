@@ -8,8 +8,8 @@ export const site = {
   location: 'Ogbomoso, Oyo State, Nigeria',
   email: 'support@mrnibblesbakery.com',
   // TODO: fill these in. Leave empty to hide the buttons.
-  phone: '',
-  whatsapp: '', // international format, digits only, e.g. 2348012345678
+  phone: '+234 913 690 4921',
+  whatsapp: '2349136904921', // international format, digits only, e.g. 2348012345678
   appLinks: { android: '', ios: '' },
   price: '₦1,000',
 };

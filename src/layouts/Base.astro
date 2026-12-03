@@ -73,7 +73,7 @@ const wa = whatsappLink();
           </ul>
           <ul>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+            {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
             {wa && <li><a href={wa}>WhatsApp us</a></li>}
           </ul>
         </div>

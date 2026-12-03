@@ -27,7 +27,7 @@ const wa = whatsappLink();
         <div class="contact-card">
           <h3>Phone</h3>
           <p class="muted">Call us during the day.</p>
-          <p style="margin-top:10px"><a href={`tel:${site.phone}`}>{site.phone}</a></p>
+          <p style="margin-top:10px"><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></p>
         </div>
       )}
       <div class="contact-card">
